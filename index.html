@@ -1,0 +1,160 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SECRET LOCK</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #000;
+  color: #ddd;
+  font-family: monospace;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  padding: 25px;
+  text-align: center;
+}
+
+.cipher {
+  font-size: 17px;
+  line-height: 2;
+  letter-spacing: 3px;
+  color: #777;
+  margin-bottom: 35px;
+  overflow-wrap: anywhere;
+}
+
+.lock {
+  width: 170px;
+  height: 170px;
+  object-fit: contain;
+  image-rendering: pixelated;
+  margin-bottom: 25px;
+}
+
+.status {
+  font-size: 12px;
+  letter-spacing: 4px;
+  color: #777;
+  margin-bottom: 20px;
+}
+
+input {
+  width: 100%;
+  padding: 16px;
+  background: #080808;
+  border: 1px solid #444;
+  color: white;
+  font-family: monospace;
+  text-align: center;
+  font-size: 16px;
+  outline: none;
+  letter-spacing: 3px;
+}
+
+input:focus {
+  border-color: #aaa;
+}
+
+button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 16px;
+  border: none;
+  background: #ddd;
+  color: black;
+  font-family: monospace;
+  font-weight: bold;
+  letter-spacing: 4px;
+  cursor: pointer;
+}
+
+#error {
+  min-height: 18px;
+  margin-top: 17px;
+  color: #a22;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="cipher">
+    KRUVH HOVH ODXJK<br>
+    SRVHLGRQ PDLQ HPDLO
+  </div>
+
+  <img
+    src="gembok.png"
+    class="lock"
+    alt="Pixel Lock"
+  >
+
+  <div class="status">
+    ACCESS RESTRICTED
+  </div>
+
+  <input
+    id="answer"
+    type="text"
+    placeholder="ENTER PASSWORD"
+    autocomplete="off"
+  >
+
+  <button onclick="unlock()">
+    UNLOCK
+  </button>
+
+  <div id="error"></div>
+
+</div>
+
+<script>
+function unlock() {
+
+  const input = document
+    .getElementById("answer")
+    .value.trim().toUpperCase();
+
+  if (input === "HELP ME") {
+
+    window.location.href = "https://LINK-WEBSITE-CALL-444";
+
+  } else {
+
+    document.getElementById("error").textContent =
+      "ACCESS DENIED";
+
+    document.getElementById("answer").value = "";
+
+  }
+}
+
+document.getElementById("answer")
+.addEventListener("keydown", function(event) {
+  if (event.key === "Enter") {
+    unlock();
+  }
+});
+</script>
+
+</body>
+</html>
